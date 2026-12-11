@@ -192,3 +192,5 @@ BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
 
 # Inherit the proprietary files
 include vendor/motorola/vienna/BoardConfigVendor.mk
+
+TARGET_FS_CONFIG_GEN += device/motorola/vienna/config.fs

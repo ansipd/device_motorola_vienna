@@ -178,6 +178,75 @@ PRODUCT_PACKAGES += \
     hardware.sku.XT2509-1.prop \
     hardware.sku.XT2509-2.prop
 
+# Stock vendor properties (round 2: functional subset from stock vendor/build.prop).
+# ro. props are first-set-wins: duplicated stock keys resolved to first occurrence
+# (ro.vendor.mtk_f2fs_enable=0), and empty-valued keys were dropped.
+# MT6878 MDP rejects rotated YUV camera preview and HWC aborts.
+# Bypass MDP blits; SurfaceFlinger falls back to GPU composition.
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.vendor.mediatek.platform=MT6878 \
+    ro.vendor.dp.bypass.mdp=1 \
+    debug.stagefright.c2inputsurface=-1 \
+    vendor.camera.siq.empty_lib=1 \
+    persist.vendor.camera3.pipeline.bufnum.base.imgo=4 \
+    persist.vendor.camera3.pipeline.bufnum.base.lcso=4 \
+    persist.vendor.camera3.pipeline.bufnum.base.rrzo=4 \
+    persist.vendor.camera3.pipeline.bufnum.base.rsso=5 \
+    persist.vendor.camera3.pipeline.bufnum.min.high_ram.fdyuv=5 \
+    persist.vendor.camera3.pipeline.bufnum.min.high_ram.imgo=7 \
+    persist.vendor.camera3.pipeline.bufnum.min.high_ram.lcso=7 \
+    persist.vendor.camera3.pipeline.bufnum.min.high_ram.rrzo=6 \
+    persist.vendor.camera3.pipeline.bufnum.min.high_ram.rsso=7 \
+    persist.vendor.camera3.pipeline.bufnum.min.low_ram.fdyuv=5 \
+    persist.vendor.camera3.pipeline.bufnum.min.low_ram.imgo=6 \
+    persist.vendor.camera3.pipeline.bufnum.min.low_ram.lcso=6 \
+    persist.vendor.camera3.pipeline.bufnum.min.low_ram.rrzo=6 \
+    persist.vendor.camera3.pipeline.bufnum.min.low_ram.rsso=6 \
+    persist.vendor.camera.physical.num=5 \
+    ro.vendor.camera3.zsl.default=260 \
+    ro.vendor.camera.directfdyuv.support=1 \
+    ro.vendor.camera.insensorzoom.support=0 \
+    ro.vendor.camera.isp.support.colorspace=1 \
+    ro.vendor.hw.fps=true \
+    ro.vendor.mtk_agps_app=1 \
+    ro.vendor.mtk_aod_support=1 \
+    ro.vendor.mtk_backlight_hwc_support=1 \
+    ro.vendor.mtk_blulight_def_support=1 \
+    ro.vendor.mtk_c2k_lte_mode=0 \
+    ro.vendor.mtk.c2.vdec.fmt.support.level=2 \
+    ro.vendor.mtk.c2.vdec.vpp.turnkey.memc=1 \
+    ro.vendor.mtk_camera_app_version=3 \
+    ro.vendor.mtk_cam_security_support=1 \
+    ro.vendor.mtk_carrierexpress_pack=na \
+    ro.vendor.mtk_cuva_hdr_support=1 \
+    ro.vendor.mtk_dmc_support=1 \
+    ro.vendor.mtk_dx_hdcp_support=1 \
+    ro.vendor.mtk_emmc_support=1 \
+    ro.vendor.mtk_f2fs_enable=0 \
+    ro.vendor.mtk_fast_charging_support=1 \
+    ro.vendor.mtk_femto_cell_support=1 \
+    ro.vendor.mtk_gps_support=1 \
+    ro.vendor.mtk.gpud.mm.fbc.disable=false \
+    ro.vendor.mtk_hdr_video_support=1 \
+    ro.vendor.mtk_log_hide_gps=1 \
+    ro.vendor.mtk_mdmi_support=1 \
+    ro.vendor.mtk_mobile_management=1 \
+    ro.vendor.mtk_mvpu_security_support=0 \
+    ro.vendor.mtk_mvpu_support=0 \
+    ro.vendor.mtk_nn_baseline_support=1 \
+    ro.vendor.mtk.nn.option=A,B,C,D,E,F,G,Z \
+    ro.vendor.mtk_nn_quant_preferred=1 \
+    ro.vendor.mtk_nn_support=1 \
+    ro.vendor.mtk_ovl_bringup=0 \
+    ro.vendor.mtk_prefer_64bit_proc=1 \
+    ro.vendor.mtk_sec_video_path_support=1 \
+    ro.vendor.mtk.sensor.support=yes \
+    ro.vendor.mtk_slow_motion_support=1 \
+    ro.vendor.mtk_tee_gp_support=1 \
+    ro.vendor.mtk_video_hevc_enc_support=1 \
+    ro.vendor.mtk_wfd_support=1 \
+    ro.vendor.mtk_widevine_drm_l1_support=1
+
 # Light
 PRODUCT_PACKAGES += \
     android.hardware.lights-service.vienna
@@ -275,3 +344,70 @@ PRODUCT_SOONG_NAMESPACES += \
 
 # Inherit the proprietary files
 $(call inherit-product, vendor/motorola/vienna/vienna-vendor.mk)
+
+# Interface libs for blob HALs (vendor variants; source-built, not blobs)
+PRODUCT_PACKAGES += \
+    android.hardware.biometrics.common-V3-ndk.vendor \
+    android.hardware.biometrics.face-V3-ndk.vendor \
+    android.hardware.biometrics.fingerprint-V3-ndk.vendor \
+    android.hardware.camera.common-V1-ndk.vendor \
+    android.hardware.camera.device-V2-ndk.vendor \
+    android.hardware.camera.metadata-V2-ndk.vendor \
+    android.hardware.camera.provider-V2-ndk.vendor \
+    android.hardware.gnss-V3-ndk.vendor \
+    android.hardware.sensors-V2-ndk.vendor \
+    android.hardware.keymaster-V4-ndk.vendor \
+    com.motorola.hardware.biometric.fingerprint-V2-ndk.vendor \
+    com.motorola.hardware.biometric.fingerprint-V3-ndk.vendor \
+    android.frameworks.displayservice@1.0.vendor \
+    android.frameworks.sensorservice@1.0.vendor \
+    android.hardware.camera.common@1.0.vendor \
+    android.hardware.camera.device@1.0.vendor \
+    android.hardware.camera.device@3.2.vendor \
+    android.hardware.camera.device@3.3.vendor \
+    android.hardware.camera.device@3.4.vendor \
+    android.hardware.camera.provider@2.4.vendor \
+    android.hardware.camera.provider@2.5.vendor \
+    android.hardware.camera.provider@2.6.vendor \
+    android.hardware.power@1.0.vendor \
+    android.hardware.power@1.1.vendor \
+    android.hardware.power@1.2.vendor \
+    android.hardware.sensors@1.0.vendor \
+    android.hardware.sensors@2.0.vendor \
+    android.hardware.sensors@2.0-ScopedWakelock.vendor \
+    android.hardware.sensors@2.1.vendor \
+    libimage_io.vendor \
+    libjpegdecoder.vendor \
+    libjpegencoder.vendor \
+    libultrahdr.vendor \
+    libcamera2ndk_vendor \
+    libaedv \
+    sensors.dynamic_sensor_hal \
+    android.hardware.sensors-service.multihal \
+    android.hardware.sensors-multihal.xml
+
+# Runtime deps for ;DISABLE_DEPS blobs (libjc_keymint-thales/eSE + soundtrigger3-impl):
+# soong refuses to model their mixed AIDL interface versions, so their deps are not
+# generated - ship the vendor variants explicitly to keep the blobs loadable.
+PRODUCT_PACKAGES += \
+    lib_android_keymaster_keymint_utils.vendor \
+    libkeymaster_messages.vendor \
+    libsoft_attestation_cert.vendor \
+    android.hardware.soundtrigger3-V1-ndk.vendor \
+    libaudio_aidl_conversion_common_ndk.vendor
+
+# Stock Motorola camera (MotCamera5) + MotoSignature shared library.
+# Stock app requires com.motorola.motosignature (required uses-library) and a
+# hidden-API whitelist entry (MCF native code reads CameraCharacteristics.mProperties).
+PRODUCT_PACKAGES += MotCamera5
+
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/prebuilt/camera5/com.motorola.camera5.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/com.motorola.camera5.xml \
+    $(DEVICE_PATH)/prebuilt/camera5/com.motorola.camera5.vienna.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/com.motorola.camera5.vienna.xml \
+    $(DEVICE_PATH)/prebuilt/camera5/com.motorola.camera5.lens.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/com.motorola.camera5.lens.xml \
+    $(DEVICE_PATH)/prebuilt/camera5/com.motorola.camera5.adobe_scan.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/com.motorola.camera5.adobe_scan.xml \
+    $(DEVICE_PATH)/prebuilt/camera5/privapp-permissions-com.motorola.camera5.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-com.motorola.camera5.xml \
+    $(DEVICE_PATH)/prebuilt/camera5/hiddenapi-whitelist-com.motorola.camera5.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/hiddenapi-whitelist-com.motorola.camera5.xml \
+    $(DEVICE_PATH)/prebuilt/camera5/initial-package-stopped-states-com.motorola.camera5.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/initial-package-stopped-states-com.motorola.camera5.xml \
+    $(DEVICE_PATH)/prebuilt/motosignature/com.motorola.motosignature.jar:$(TARGET_COPY_OUT_SYSTEM)/framework/com.motorola.motosignature.jar \
+    $(DEVICE_PATH)/prebuilt/motosignature/com.motorola.motosignature.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/com.motorola.motosignature.xml

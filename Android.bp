@@ -6,3 +6,14 @@
 
 soong_namespace {
 }
+
+android_app_import {
+    name: "MotCamera5",
+    apk: "prebuilt/camera5/MotCamera5.apk",
+    preprocessed: true,
+    privileged: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}

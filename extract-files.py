@@ -84,8 +84,54 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libsysenv.so',
     ): blob_fixup()
         .add_needed('libbase_shim.so'),
+    'vendor/bin/hw/android.hardware.biometrics.fingerprint-service-rbs': blob_fixup()
+        .replace_needed(
+            'android.hardware.biometrics.common.thread.so',
+            'android.hardware.biometrics.common.thread-v3.so',
+        )
+        .replace_needed(
+            'android.hardware.biometrics.common.util.so',
+            'android.hardware.biometrics.common.util-v3.so',
+        ),
+    # libui (A16) links graphics allocator-V2/common-V7; these blobs carry
+    # stock's V1/V4 NEEDED entries - retarget like the graphics blobs above
+    (
+        'vendor/lib64/mt6878/libmtkcam_grallocutils.so',
+        'vendor/lib64/libmtkcam_grallocutils_aidlv1helper.so',
+    ): blob_fixup()
+        .replace_needed(
+            'android.hardware.graphics.allocator-V1-ndk.so',
+            'android.hardware.graphics.allocator-V2-ndk.so',
+        )
+        .replace_needed(
+            'android.hardware.graphics.common-V4-ndk.so',
+            'android.hardware.graphics.common-V7-ndk.so',
+        ),
+    # isphal AIDL stub imports zero symbols from graphics.common-V4
+    # (parcelables are header-only); V4 clashes with libui's V7 in dependents
+    'vendor/lib64/vendor.mediatek.hardware.camera.isphal-V1-ndk.so': blob_fixup()
+        .remove_needed('android.hardware.graphics.common-V4-ndk.so'),
+    # camera.common-V2 is an unfrozen dev version in this tree; the blob uses
+    # zero symbols from the stub (AIDL parcelables are header-only)
+    'vendor/lib64/mt6878/libmtkcam_hal_aidl_common.so': blob_fixup()
+        .remove_needed('android.hardware.camera.common-V2-ndk.so'),
+    # blob imports liblog symbols without declaring liblog in DT_NEEDED
+    'vendor/lib64/mt6878/lib3a.ae.stat.so': blob_fixup()
+        .add_needed('liblog.so'),
     'vendor/bin/hw/mtkfusionrild': blob_fixup()
         .add_needed('libutils-v32.so'),
+    # blob imports liblog symbols without declaring liblog_vendor (round-2 blob)
+    'vendor/lib64/libarmnn_ndk.mtk.vndk.so': blob_fixup()
+        .add_needed('liblog_vendor.so'),
+    # codec2_vndk imports GraphicBufferMapper without declaring libui_shim
+    'vendor/lib64/libcodec2_vndk.so': blob_fixup()
+        .add_needed('libui_shim.so'),
+    # FSR codec blob links graphics.common V4; only V7 exists in this tree
+    'vendor/lib64/libcodec2_fsr.so': blob_fixup()
+        .replace_needed(
+            'android.hardware.graphics.common-V4-ndk.so',
+            'android.hardware.graphics.common-V7-ndk.so',
+        ),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

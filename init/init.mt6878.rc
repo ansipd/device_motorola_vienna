@@ -6,6 +6,7 @@ import /vendor/etc/init/hw/init.mt6878.usb.rc
 import /vendor/etc/init/hw/init.project.rc
 import /vendor/etc/init/hw/init.aee.rc
 import /vendor/etc/init/hw/init.vienna.rc
+import /vendor/etc/init/hw/init.mmi.rc
 
 # init.modem.rc must be the LAST rc file because vold.post_fs_data_done is set in it
 import /vendor/etc/init/hw/init.modem.rc
@@ -218,6 +219,9 @@ on post-fs-data
     # AudioDump
     mkdir /data/vendor/audiohal 0771 system audio
     mkdir /data/vendor/audiohal/audio_param 0771 system audio
+
+    # Sensor calibration (from stock init.sensor_2_0.rc)
+    mkdir /data/vendor/sensor 0774 system system
 
     #Create cct mount point
     mkdir /mnt/vendor/cct
@@ -1124,3 +1128,9 @@ service osi /system/bin/osi
     disabled
     oneshot
     #seclabel u:r:osi:s0
+
+# Camera tuning/imager data directories (required by the MTK camera HAL)
+on post-fs-data
+    mkdir /data/vendor/misc/imager 0771 camera system
+    mkdir /data/vendor/misc/imager/metadata 0771 camera camera
+    mkdir /mnt/vendor/persist/camera/iqtuning 0771 camera camera
