@@ -1,3 +1,5 @@
+Downloads, recovery image and flashing guide (official): https://giznp.com/moto-edge-50-neo-custom-rom-lineageos-23-2-vienna/
+
 # LineageOS for Motorola Edge 50 Neo (vienna)
 
 Unofficial LineageOS 23.2 (Android 16) for the Motorola Edge 50 Neo
